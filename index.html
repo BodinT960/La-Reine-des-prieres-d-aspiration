@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>La Reine des prières d’aspiration</title>
+	<meta name="description" content="La Reine des prières d’aspiration (བཟང་སྤྱོད་སྨོན་ལམ།) en tibétain, avec le mot à mot au survol et la traduction française de chaque strophe.">
+	<!-- ttb-theme -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Tibetan:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/tibwithtom.css">
+	<style>:root { --ttb-ornement: "བཟང་སྤྱོད་སྨོན་ལམ།"; }</style>
+	<!-- /ttb-theme -->
+</head>
+<body>
+	<!-- ttb-bar -->
+	<header class="ttb-bar"><div class="ttb-bar-inner">
+		<a class="ttb-logo" href="https://tibwithtom.com/"><span class="ttb-logo-mark">ཐ</span><span class="ttb-logo-name">Tom tibétain</span></a>
+		<nav class="ttb-nav">
+			<a href="index.html">La Reine des prières</a>
+			<a href="https://tibwithtom.com/projets">Bibliothèque</a>
+			<a href="https://tibwithtom.com/">Le site ↗</a>
+		</nav>
+	</div></header>
+	<!-- /ttb-bar -->
+
+	<h1>La Reine des prières d’aspiration</h1>
+	<p class="mode-emploi">Survolez un mot tibétain, ou touchez-le, pour lire son sens.</p>
+	<div id="texte-tibetain" lang="bo"></div>
+
+	<script>
+		// Un passage = des vers + leur traduction. Un vers = une suite de couples ["mot tibétain", "sens"].
+		// Le sens est propre à chaque occurrence : corriger un mot ici ne change que cet endroit.
+		const titre = [["འཕགས་པ་", "noble"], ["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspiration"], ["གྱི་", "particule génitive"], ["རྒྱལ་པོ་", "souverain"], ["བཞུགས།", "demeurer"]];
+
+		const passages = [
+			{
+				vers: [
+					[["རྒྱ་གར་སྐད་དུ།", "en sanskrit (datif / locatif)"]],
+					[["ཨཱརྻ་བྷ་དྲ་ཙརྻ་པྲ་ཎི་དྷཱ་ན་རཱ་ཛ།", "titre sanskrit : Ārya-bhadra-carya-praṇidhāna-rāja"]],
+					[["བོད་སྐད་དུ།", "en tibétain (datif / locatif)"]],
+					[["འཕགས་པ་", "noble"], ["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspiration"], ["གྱི་", "particule génitive"], ["རྒྱལ་པོ།", "souverain"]],
+				],
+				traduction: ["La Reine des prières d’aspiration : « L’Aspiration aux actions bénéfiques » de Samantabhadra"],
+			},
+			{
+				vers: [
+					[["འཇམ་དཔལ་", "Mañjuśrī"], ["གཞོན་ནུར་", "jeune"], ["གྱུར་པ་", "devenir"], ["ལ་", "datif / locatif"], ["ཕྱག་འཚལ་ལོ།", "hommage (particule finale)"]],
+				],
+				traduction: ["Hommage à Mañjuśrī le juvénile !"],
+			},
+			{
+				vers: [
+					[["ཇི་སྙེད་", "autant qu’il y en a"], ["སུ་དག་", "qui (pluriel)"], ["ཕྱོགས་", "directions"], ["བཅུའི་", "dix (génitif)"], ["འཇིག་རྟེན་", "monde"], ["ན།", "particule locative"]],
+					[["དུས་", "temps"], ["གསུམ་", "trois"], ["གཤེགས་པ་", "tathagatas"], ["མི་", "humains"], ["ཡི་", "particule génitive"], ["སེང་གེ་", "lion"], ["ཀུན།", "tous"]],
+					[["བདག་", "je"], ["གིས་", "particule ergative"], ["མ་ལུས་", "sans exception"], ["དེ་དག་", "ces"], ["ཐམས་ཅད་", "tous"], ["ལ།", "datif / locatif"]],
+					[["ལུས་", "corps"], ["དང་", "et"], ["ངག་", "paroles"], ["ཡིད་", "esprit"], ["དང་བས་", "avec joie (instrumental)"], ["ཕྱག་བགྱིའོ།", "je rends hommage (particule finale)"]],
+				],
+				traduction: ["Dans tous les mondes et dans les dix directions, résident les tathagatas du passé, du présent et du futur. Devant chacun de ces lions parmi les hommes, je m’incline joyeusement avec le corps, la parole et l’esprit."],
+			},
+			{
+				vers: [
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "souhait"], ["སྟོབས་", "force"], ["དག་", "pluriel"], ["གིས།", "particule instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཐམས་ཅད་", "tous"], ["ཡིད་", "mental"], ["ཀྱིས་", "particule ergative / instrumentale"], ["མངོན་སུམ་", "réellement présent"], ["དུ།", "particule locative"]],
+					[["ཞིང་གི་རྡུལ་སྙེད་", "autant qu’il y a d’atomes dans l’univers"], ["ལུས་", "corps"], ["རབ་", "totalement"], ["བཏུད་པ་", "rendre hommage"], ["ཡིས།", "particule ergative / instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["ལ་", "particule locative"], ["རབ་ཏུ་", "totalement"], ["ཕྱག་འཚལ་ལོ།", "je me prosterne (particule finale)"]],
+				],
+				traduction: ["Par la force des aspirations de la conduite excellente, chaque bouddha invoqué devient manifeste. Avec autant de corps que d’atomes dans l’univers, je m’incline profondément devant les victorieux."],
+			},
+			{
+				vers: [
+					[["རྡུལ་", "particules"], ["གཅིག་", "une"], ["སྟེང་", "sur"], ["ན་", "particule locative"], ["རྡུལ་", "particules"], ["སྙེད་", "autant"], ["སངས་རྒྱས་", "bouddhas"], ["རྣམས།", "particule de pluralisation"]],
+					[["སངས་རྒྱས་སྲས་", "bodhisattvas"], ["ཀྱི་", "particule génitive"], ["དབུས་", "centre"], ["ན་", "particule locative"], ["བཞུགས་པ་", "demeurer"], ["དག །", "pluriel"]],
+					[["དེ་ལྟར་", "ainsi"], ["ཆོས་ཀྱི་དབྱིངས་", "dharmadhatu"], ["རྣམས་", "pluriel"], ["མ་ལུས་པར།", "sans exception (particule)"]],
+					[["ཐམས་ཅད་", "tous"], ["རྒྱལ་བ་", "vainqueurs"], ["དག་", "pluriel"], ["གིས་", "particule ergative"], ["གང་བར་", "remplir (particule)"], ["མོས།", "imaginer"]],
+				],
+				traduction: ["Sur chaque particule, autant de bouddhas que de particules demeurent parmi les bodhisattvas, leurs fils spirituels. Ainsi, le dharmadhatu, l’entière sphère d’existence, est rempli des bouddhas que j’invoque."],
+			},
+			{
+				vers: [
+					[["དེ་དག་", "ces"], ["བསྔགས་པ་", "éloges"], ["མི་ཟད་", "inépuisables"], ["རྒྱ་མཚོ་", "océan"], ["རྣམས།", "particule de pluralisation"]],
+					[["དབྱངས་", "mélodie"], ["ཀྱི་", "particule génitive"], ["ཡན་ལག་", "branche (registre)"], ["རྒྱ་མཚོའི་", "océan (génitif)"], ["སྒྲ་", "son"], ["ཀུན་", "tout"], ["གྱིས།", "particule instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["ཡོན་ཏན་", "qualités"], ["རབ་", "excellent"], ["བརྗོད་", "exprimer"], ["ཅིང་།", "et"]],
+					[["བདེ་བར་", "félicité (datif / locatif)"], ["གཤེགས་པ་", "aller"], ["ཐམས་ཅད་", "tous"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["བསྟོད།", "louer"]],
+				],
+				traduction: ["Avec tous les tons d’une multitude de mélodies, je les célèbre par des océans inépuisables de louanges. Louant les qualités de tous les victorieux, j’honore tous les allés-en-la-félicité."],
+			},
+			{
+				vers: [
+					[["མེ་ཏོག་", "fleurs"], ["དམ་པ་", "pures"], ["ཕྲེང་བ་", "colliers"], ["དམ་པ་", "purs"], ["དང་།", "et"]],
+					[["སིལ་སྙན་", "cymbale"], ["རྣམས་", "particule de pluralisation"], ["དང་", "et"], ["བྱུག་པ་", "onguent"], ["གདུགས་", "ombrelle"], ["མཆོག་", "sublime"], ["དང་།", "et"]],
+					[["མར་མེ་", "lampe à beurre"], ["མཆོག་", "sublime"], ["དང་", "et"], ["བདུག་སྤོས་", "encens"], ["དམ་པ་", "purs"], ["ཡིས།", "particule instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["དེ་དག་", "ces"], ["ལ་", "datif / locatif"], ["ནི་", "particule emphatique"], ["མཆོད་པར་", "offrir (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Je vous offre, ô victorieux, des fleurs somptueuses, de magnifiques guirlandes, des cymbales cristallines, des onguents et des ombrelles sublimes, des lampes étincelantes et de l’encens parfumé."],
+			},
+			{
+				vers: [
+					[["ན་བཟའ་དམ་པ་", "les plus beaux vêtements"], ["རྣམས་", "particule de pluralisation"], ["དང་", "et"], ["དྲི་", "parfums"], ["མཆོག་", "sublimes"], ["དང་།", "et"]],
+					[["ཕྱེ་མའི་", "poudre (génitif)"], ["ཕུར་མ་", "récipient"], ["རི་རབ་", "mont Méru"], ["མཉམ་པ་", "comme"], ["དང་།", "et"]],
+					[["བཀོད་པ་", "disposé"], ["ཁྱད་པར་", "(de manière) excellente"], ["འཕགས་པའི་", "noble (génitif)"], ["མཆོག་", "sublime"], ["ཀུན་", "tous"], ["གྱིས།", "particule ergative / instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["དེ་དག་", "ces"], ["ལ་", "particule locative"], ["ཡང་", "aussi"], ["མཆོད་པར་", "offrir (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Je vous offre, ô victorieux, un déploiement merveilleux, présenté avec raffinement, de vêtements fins, d’exquis effluves, et de jarres emplies de poudres parfumées, [hautes] comme une montagne."],
+			},
+			{
+				vers: [
+					[["མཆོད་པ་", "offrandes"], ["གང་", "tous"], ["རྣམས་", "particule de pluralisation"], ["བླ་མེད་", "insurpassable"], ["རྒྱ་ཆེ་བ།", "énorme"]],
+					[["དེ་དག་", "ces"], ["རྒྱལ་བ་", "vainqueurs"], ["ཐམས་ཅད་", "tous"], ["ལ་", "particule locative"], ["ཡང་", "aussi"], ["མོས།", "dévotion"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་", "conduite"], ["ལ་", "particule locative"], ["དད་པའི་", "dévotion (génitif)"], ["སྟོབས་", "force"], ["དག་", "pluriel"], ["གིས།", "particule instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["ལ་", "datif / locatif"], ["ཕྱག་འཚལ་", "je me prosterne"], ["མཆོད་པར་", "offrir (datif / locatif)"], ["བགྱི།", "faire"]],
+				],
+				traduction: ["Toutes ces offrandes vastes et sans pareilles témoignent de ma confiance en tous les bouddhas.", "Avec toute la force de ma foi en la conduite excellente, je m’incline et les présente à tous les victorieux."],
+			},
+			{
+				vers: [
+					[["འདོད་ཆགས་", "désir-attachement"], ["ཞེ་སྡང་", "haine-aversion"], ["གཏི་མུག་", "stupidité"], ["དབང་", "pouvoir, force"], ["གིས་", "particule instrumentale"], ["ནི།", "particule emphatique"]],
+					[["ལུས་", "corps"], ["དང་", "et"], ["ངག་", "parole"], ["དང་", "et"], ["དེ་བཞིན་", "ainsi"], ["ཡིད་", "esprit"], ["ཀྱིས་", "particule instrumentale"], ["ཀྱང་།", "aussi"]],
+					[["སྡིག་པ་", "actes négatifs"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["བགྱིས་པ་", "faire (passé)"], ["ཅི་", "qui"], ["མཆིས་པ།", "apparaître"]],
+					[["དེ་དག་", "ces"], ["ཐམས་ཅད་", "tous"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["སོ་སོར་", "un à un"], ["བཤགས།", "dévoiler (passé)"]],
+				],
+				traduction: ["Quels que soient les méfaits que j’ai commis sous l’emprise de la passion, de la colère et de l’ignorance, avec le corps, la parole et aussi l’esprit, je les révèle ouvertement un par un."],
+			},
+			{
+				vers: [
+					[["ཕྱོགས་", "directions"], ["བཅུའི་", "dix (génitif)"], ["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["དང་", "et"], ["སངས་རྒྱས་སྲས།", "bodhisattvas"]],
+					[["རང་རྒྱལ་", "pratyekabuddhas"], ["རྣམས་", "particule de pluralisation"], ["དང་", "et"], ["སློབ་", "apprendre"], ["དང་", "et"], ["མི་", "négation"], ["སློབ་", "apprendre"], ["དང་།", "et"]],
+					[["འགྲོ་བ་", "êtres"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["བསོད་ནམས་", "mérites"], ["གང་", "que"], ["ལ་", "particule locative"], ["ཡང་།", "aussi"]],
+					[["དེ་དག་", "ces"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["རྗེས་སུ་བདག་ཡི་རང་།", "je me réjouis"]],
+				],
+				traduction: ["Je me réjouis de chacun des mérites produits par les bouddhas et les bodhisattvas des dix directions, par les pratyekabuddhas, par ceux qui s’entraînent sur le chemin, par les [arhats] au-delà de l’entraînement et par tous les êtres."],
+			},
+			{
+				vers: [
+					[["གང་", "qui"], ["རྣམས་", "particule de pluralisation"], ["ཕྱོགས་", "directions"], ["བཅུའི་", "dix (génitif)"], ["འཇིག་རྟེན་", "mondes"], ["སྒྲོན་མ་", "lampe"], ["དག །", "pluriel"]],
+					[["བྱང་ཆུབ་", "éveil"], ["རིམ་པར་", "par étape"], ["སངས་རྒྱས་", "bouddhéité"], ["མ་", "sans"], ["ཆགས་", "attachement"], ["བརྙེས།", "atteindre"]],
+					[["མགོན་པོ་", "gardien, protecteur"], ["དེ་དག་", "ces"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["ཐམས་ཅད་", "tous"], ["ལ།", "particule locative"]],
+					[["འཁོར་ལོ་", "roue"], ["བླ་ན་མེད་པར་", "insurpassable (datif / locatif)"], ["བསྐོར་བར་", "tourner la roue"], ["བསྐུལ།", "inciter"]],
+				],
+				traduction: ["Ô flambeaux qui illuminez les mondes dans les dix directions, vous êtes devenus des bouddhas libres d’attachement en progressant pas à pas vers l’éveil. Protecteurs, je vous en supplie tous : tournez la roue suprême [du Dharma] !"],
+			},
+			{
+				vers: [
+					[["མྱ་ངན་འདའ་", "nirvana"], ["སྟོན་", "montrer"], ["གང་", "qui"], ["བཞེད་", "accepter"], ["དེ་དག་", "ces"], ["ལ།", "particule locative"]],
+					[["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["ལ་", "particule locative"], ["ཕན་", "bien"], ["ཞིང་", "et"], ["བདེ་བའི་", "bonheur (génitif)"], ["ཕྱིར།", "pour"]],
+					[["བསྐལ་པ་", "ère cosmique"], ["ཞིང་གི་རྡུལ་སྙེད་", "autant qu’il y a d’atomes dans l’univers"], ["བཞུགས་པར་", "demeurer (particule)"], ["ཡང་།", "aussi"]],
+					[["བདག་", "je"], ["གིས་", "particule ergative / instrumentale"], ["ཐལ་མོ་རབ་སྦྱར་", "les mains jointes"], ["གསོལ་བར་", "requête (datif / locatif)"], ["བགྱི།", "faire"]],
+				],
+				traduction: ["Je supplie, les mains jointes, ceux qui parmi vous souhaitent manifester l’état au-delà de la souffrance : demeurez pour le bien et le bonheur de tous les êtres autant de kalpas qu’il y a d’atomes dans l’univers !"],
+			},
+			{
+				vers: [
+					[["ཕྱག་འཚལ་བ་", "hommage"], ["དང་", "et"], ["མཆོད་", "offrir"], ["ཅིང་", "et"], ["བཤགས་པ་", "dévoiler"], ["དང་།", "et"]],
+					[["རྗེས་སུ་ཡི་རང་", "se réjouir"], ["བསྐུལ་", "inciter"], ["ཞིང་", "et"], ["གསོལ་བ་", "prier"], ["ཡི།", "particule génitive"]],
+					[["དགེ་བ་", "vertu"], ["ཅུང་ཟད་", "le peu de"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["ཅི་", "quelque"], ["བསགས་པ།", "accumuler"]],
+					[["ཐམས་ཅད་", "tous"], ["བདག་", "je"], ["གིས་", "particule ergative"], ["བྱང་ཆུབ་", "éveil"], ["ཕྱིར་", "pour"], ["བསྔོའོ།", "dédicace (particule finale)"]],
+				],
+				traduction: ["Quel que soit le mérite, même le plus infime, accumulé par l’hommage, l’offrande, la repentance, la réjouissance, la requête et la supplique, je le reverse entièrement à l’éveil parfait."],
+			},
+			{
+				vers: [
+					[["འདས་པའི་", "passé (génitif)"], ["སངས་རྒྱས་", "bouddhas"], ["རྣམས་", "particule de pluralisation"], ["དང་", "et"], ["ཕྱོགས་", "directions"], ["བཅུ་", "dix"], ["ཡི།", "particule génitive"]],
+					[["འཇིག་རྟེན་", "monde"], ["དག་", "pluriel"], ["ན་", "particule locative"], ["གང་", "qui"], ["བཞུགས་", "demeurer"], ["མཆོད་པར་", "offrande (particule)"], ["གྱུར།", "devenir (skt. bhūta)"]],
+					[["གང་ཡང་", "quiconque"], ["མ་", "négation"], ["བྱོན་", "venir"], ["དེ་དག་", "ces"], ["རབ་", "complet"], ["མྱུར་བར།", "rapidement"]],
+					[["བསམ་", "aspirations"], ["རྫོགས་", "achever"], ["བྱང་ཆུབ་", "éveil"], ["རིམ་པར་", "par étape"], ["སངས་རྒྱས་", "bouddha"], ["སྤྱོན།", "arriver"]],
+				],
+				traduction: ["Puissent les bouddhas du passé et ceux demeurant à présent dans les mondes des dix directions être honorés par ces offrandes ! Puissent ceux non encore parvenus parfaire rapidement leurs aspirations et atteindre l’état de bouddha par les étapes de l’éveil !"],
+			},
+			{
+				vers: [
+					[["ཕྱོགས་", "directions"], ["བཅུ་", "dix"], ["ག་ལའི་", "où (génitif)"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["ཇི་སྙེད་པ།", "variétés"]],
+					[["དེ་དག་", "ces"], ["རྒྱ་ཆེར་", "largement"], ["ཡོངས་སུ་", "complètement"], ["དག་པར་", "pur (particule)"], ["གྱུར།", "transformer"]],
+					[["བྱང་ཆུབ་", "éveil"], ["ཤིང་", "arbre"], ["དབང་", "Bodhi"], ["དྲུང་", "près de"], ["གཤེགས་", "aller"], ["རྒྱལ་བ་", "vainqueur"], ["དང་།", "et"]],
+					[["སངས་རྒྱས་སྲས་", "bodhisattvas"], ["ཀྱིས་", "particule ergative"], ["རབ་ཏུ་", "totalement"], ["གང་བར་", "être plein (particule)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["Puissent les mondes dans les dix directions devenir, dans leur infinité, parfaitement purs ! Puissent-ils être emplis des victorieux parvenus au pied de l’arbre de l’éveil, en compagnie des bodhisattvas !"],
+			},
+			{
+				vers: [
+					[["ཕྱོགས་", "directions"], ["བཅུའི་", "dix (génitif)"], ["སེམས་ཅན་", "les êtres"], ["གང་", "qui"], ["རྣམས་", "particule de pluralisation"], ["ཇི་སྙེད་པ།", "diversité"]],
+					[["དེ་དག་", "ces"], ["རྟག་ཏུ་", "toujours"], ["ནད་", "maladie"], ["མེད་", "négation"], ["བདེ་བར་", "félicité (particule)"], ["གྱུར།", "devenir (skt. bhūta)"]],
+					[["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["ཆོས་", "Dharma"], ["ཀྱི་", "particule génitive"], ["དོན་", "sens"], ["རྣམས་", "particule de pluralisation"], ["ནི།", "particule emphatique"]],
+					[["མཐུན་པར་", "en accord (oblique)"], ["གྱུར་", "devenir (skt. bhūta)"], ["ཅིང་", "et"], ["རེ་བའང་", "espoir (et)"], ["འགྲུབ་པར་", "se réaliser (particule)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["Puisse la multitude des êtres des dix directions être toujours heureuse et bien portante ! Puissent-ils tous trouver le sens du Dharma et réaliser leurs espoirs en harmonie avec celui-ci !"],
+			},
+			{
+				vers: [
+					[["བྱང་ཆུབ་", "éveil"], ["སྤྱོད་པ་", "conduite"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["བདག་", "moi"], ["སྤྱོད་", "être engagé dans"], ["ཅིང་།", "et"]],
+					[["འགྲོ་བ་", "transmigration"], ["ཀུན་ཏུ་", "toutes"], ["སྐྱེ་བ་", "naissances"], ["དྲན་པར་", "mémoire (particule)"], ["གྱུར།", "devenir (skt. bhūta)"]],
+					[["ཚེ་", "vies"], ["རབས་", "successives"], ["ཀུན་ཏུ་", "toutes"], ["འཆི་འཕོ་", "transmigration"], ["སྐྱེ་བ་", "(re)naissance"], ["ན།", "au moment où (particule)"]],
+					[["རྟག་ཏུ་", "toujours"], ["བདག་", "moi"], ["ནི་", "particule emphatique"], ["རབ་ཏུ་འབྱུང་བར་", "renoncer (particule)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["Puissé-je adopter les conduites de l’éveil et me souvenir des vies passées au cours de chaque existence ! Puissé-je toujours, au cours de mes existences successives marquées par la mort, la transmigration et la renaissance, embrasser la voie du renoncement !"],
+			},
+			{
+				vers: [
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["རྗེས་སུ་", "après"], ["སློབ་", "apprendre"], ["གྱུར་", "devenir (skt. bhūta)"], ["ཏེ།", "et"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["ཡོངས་སུ་", "complètement"], ["རྫོགས་", "achevé"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["ཚུལ་ཁྲིམས་", "éthique"], ["སྤྱོད་པ་", "conduite"], ["དྲི་མེད་", "sans défaut"], ["ཡོངས་", "complet"], ["དག་པ།", "pure"]],
+					[["རྟག་ཏུ་", "toujours (datif)"], ["མ་", "pas"], ["ཉམས་", "détériorer"], ["སྐྱོན་", "fautes"], ["མེད་", "ne pas"], ["སྤྱོད་པར་", "conduite (datif / locatif)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["En suivant l’exemple des victorieux, puissé-je parfaitement accomplir la conduite excellente ! Puisse ma conduite éthique être pure et sans faute et puissé-je agir de façon irréprochable en toute occasion !"],
+			},
+			{
+				vers: [
+					[["ལྷ་", "dieux"], ["ཡི་", "particule génitive"], ["སྐད་", "langue"], ["དང་", "et"], ["ཀླུ་", "nagas"], ["དང་", "et"], ["གནོད་སྦྱིན་", "Neudjins"], ["སྐད།", "langue"]],
+					[["གྲུལ་བུམ་", "troll"], ["དག་", "pluriel"], ["དང་", "et"], ["མི་", "hommes"], ["ཡི་", "particule génitive"], ["སྐད་", "langue"], ["རྣམས་", "particule de pluralisation"], ["དང་།", "et"]],
+					[["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["སྒྲ་", "terme"], ["རྣམས་", "pluriel"], ["ཇི་ཙམ་པར།", "autant (datif / locatif)"]],
+					[["ཐམས་ཅད་", "toutes"], ["སྐད་", "langues"], ["དུ་", "datif / locatif"], ["བདག་", "moi"], ["གིས་", "particule ergative / instrumentale"], ["ཆོས་", "Dharma"], ["བསྟན་ཏོ།", "enseigné (particule finale)"]],
+				],
+				traduction: ["Dans la langue des dieux, des nagas et des djins, dans la langue des trolls et dans celle des hommes, dans le langage de tous les êtres sensibles, dans toutes les langues, puissé-je exposer le Dharma !"],
+			},
+			{
+				vers: [
+					[["དེས་", "doux"], ["ཤིང་", "et"], ["ཕ་རོལ་ཕྱིན་", "paramitas"], ["ལ་", "datif / locatif"], ["རབ་", "très"], ["བརྩོན་", "diligence"], ["ཏེ།", "et"]],
+					[["བྱང་ཆུབ་", "éveil"], ["སེམས་", "esprit"], ["ནི་", "particule emphatique"], ["ནམ་ཡང་", "toujours"], ["བརྗེད་", "oublier"], ["མ་", "pas"], ["གྱུར།", "transformer"]],
+					[["སྡིག་པ་", "actes négatifs"], ["གང་", "qui"], ["རྣམས་", "particule de pluralisation"], ["སྒྲིབ་པར་", "obscurcissement (particule)"], ["གྱུར་པ་", "transformer"], ["དག །", "pluriel"]],
+					[["དེ་དག་", "ces"], ["མ་ལུས་", "sans exception"], ["ཡོངས་སུ་", "complètement"], ["བྱང་བར་", "purifier (particule)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["Puissé-je, avec douceur et sagesse, me dévouer pleinement aux perfections et ne jamais oublier l’esprit d’éveil ! Puissent les actes néfastes devenus obscurcissements être tous, sans exception, entièrement purifiés !"],
+			},
+			{
+				vers: [
+					[["ལས་", "karma"], ["དང་", "et"], ["ཉོན་མོངས་", "émotions affligeantes"], ["བདུད་", "maras"], ["ཀྱི་", "particule génitive"], ["ལས་", "actions"], ["རྣམས་", "particule de pluralisation"], ["ལས།", "particule ablative"]],
+					[["གྲོལ་", "libérer"], ["ཞིང་", "et"], ["འཇིག་རྟེན་", "monde"], ["འགྲོ་བ་", "les êtres"], ["རྣམས་", "particule de pluralisation"], ["སུ་", "particule locative"], ["ཡང་།", "aussi"]],
+					[["ཇི་ལྟར་", "comme"], ["པདྨོ་", "lotus"], ["ཆུས་", "eau"], ["མི་", "négation"], ["ཆགས་པ་", "attacher"], ["བཞིན།", "comme"]],
+					[["ཉི་", "soleil"], ["ཟླ་", "lune"], ["ནམ་མཁར་", "ciel (locatif)"], ["ཐོགས་པ་", "obstruer"], ["མེད་", "sans"], ["ལྟར་", "comme"], ["སྤྱད།", "faire"]],
+				],
+				traduction: ["Puissé-je être libéré du karma, des émotions affligeantes et de l’action des maras !", "Puissé-je œuvrer dans tous les mondes et partout où il y a des êtres, semblable au lotus qu’aucune eau ne peut souiller, et pareil au soleil et à la lune sans entraves dans le ciel !"],
+			},
+			{
+				vers: [
+					[["ཞིང་", "univers"], ["གི་", "particule génitive"], ["ཁྱོན་", "partout"], ["དང་", "et"], ["ཕྱོགས་", "directions"], ["རྣམས་", "particule de pluralisation"], ["ཅི་ཙམ་པར།", "peu importe combien (locatif)"]],
+					[["ངན་སོང་", "mauvaises destinées"], ["སྡུག་བསྔལ་", "souffrance"], ["རབ་ཏུ་", "totalement (locatif)"], ["ཞི་བར་", "pacifier (locatif)"], ["བྱེད།", "faire"]],
+					[["བདེ་བ་", "félicité"], ["དག་", "pluriel"], ["ལ་", "particule locative"], ["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["འགོད་", "établir"], ["ཅིང་།", "et"]],
+					[["འགྲོ་བ་", "les êtres"], ["ཐམས་ཅད་", "tous"], ["ལ་", "particule locative"], ["ནི་", "particule emphatique"], ["ཕན་པར་", "bénéfice"], ["སྤྱད།", "faire"]],
+				],
+				traduction: ["Puissé-je dissiper toutes les souffrances des destinées mauvaises sur toutes les terres dans toutes les directions !", "Puissé-je établir les êtres dans le bonheur et agir pour le bien de tous !"],
+			},
+			{
+				vers: [
+					[["བྱང་ཆུབ་", "éveil"], ["སྤྱོད་པ་", "conduite"], ["ཡོངས་སུ་", "complètement"], ["རྫོགས་", "parfaire"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["སེམས་ཅན་", "les êtres"], ["དག་", "pluriel"], ["གི་", "particule génitive"], ["སྤྱོད་", "conduite"], ["དང་", "et"], ["མཐུན་པར་", "en accord (oblique)"], ["འཇུག །", "s’engager dans"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["རབ་", "excellent"], ["སྟོན་", "montrer"], ["ཅིང་།", "et"]],
+					[["མ་འོངས་", "futur"], ["བསྐལ་པ་", "kalpa"], ["ཀུན་ཏུ་", "tous"], ["སྤྱོད་པར་", "appliquer"], ["གྱུར།", "devenir (skt. bhūta)"]],
+				],
+				traduction: ["Puissé-je parfaire la conduite de l’éveil, en me conformant aux styles de vie des êtres ! Puissé-je donner le parfait exemple de la conduite excellente et toujours la mettre en œuvre dans les kalpas futurs !"],
+			},
+			{
+				vers: [
+					[["བདག་", "moi"], ["གི་", "particule génitive"], ["སྤྱོད་", "conduite"], ["དང་", "et"], ["མཚུངས་པར་", "qui ressemble (particule)"], ["གང་", "qui"], ["སྤྱོད་པ།", "conduite"]],
+					[["དེ་དག་", "ces"], ["དང་", "et"], ["ནི་", "particule emphatique"], ["རྟག་ཏུ་", "toujours"], ["འགྲོགས་པར་", "accompagné (oblique)"], ["ཤོག །", "puisse"]],
+					[["ལུས་", "corps"], ["དང་", "et"], ["ངག་", "parole"], ["རྣམས་", "particule de pluralisation"], ["དང་", "et"], ["ནི་", "particule emphatique"], ["སེམས་", "esprit"], ["ཀྱིས་", "particule ergative / instrumentale"], ["ཀྱང་།", "aussi"]],
+					[["སྤྱོད་པ་", "conduite"], ["དག་", "pluriel"], ["དང་", "et"], ["སྨོན་ལམ་", "souhait"], ["གཅིག་", "un"], ["ཏུ་", "particule locative"], ["སྤྱད།", "faire"]],
+				],
+				traduction: ["Puissé-je toujours être accompagné par ceux dont l’attitude est pareille à la mienne !", "Puissent notre conduite physique, verbale et aussi mentale ainsi que nos souhaits être à l’unisson !"],
+			},
+			{
+				vers: [
+					[["བདག་", "moi"], ["ལ་", "particule locative"], ["ཕན་པར་", "bien (particule de but)"], ["འདོད་པའི་", "désir (génitif)"], ["གྲོགས་པོ་", "compagnons"], ["དག །", "pluriel"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["རབ་ཏུ་", "parfait"], ["སྟོན་པ་", "montrer"], ["རྣམས།", "particule de pluralisation"]],
+					[["དེ་དག་", "ces"], ["དང་", "et"], ["ཡང་", "aussi"], ["རྟག་ཏུ་", "toujours"], ["ཕྲད་པར་", "rencontrer (particule)"], ["ཤོག །", "puisse"]],
+					[["དེ་དག་", "ces"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["ནམ་ཡང་", "jamais"], ["ཡིད་མི་དབྱུང་།", "décevoir"]],
+				],
+				traduction: ["Puissé-je toujours rencontrer des compagnons qui montrent l’exemple de l’excellente conduite et souhaitent mon bien !", "Puissé-je ne jamais les décevoir !"],
+			},
+			{
+				vers: [
+					[["སངས་རྒྱས་སྲས་", "bodhisattvas"], ["ཀྱིས་", "particule ergative"], ["བསྐོར་བའི་", "entourage (génitif)"], ["མགོན་པོ་", "protecteur"], ["རྣམས།", "pluriel"]],
+					[["མངོན་སུམ་", "percevoir directement"], ["རྟག་ཏུ་", "toujours"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["རྒྱལ་བ་", "vainqueurs"], ["བལྟ།", "voir"]],
+					[["མ་འོངས་", "futur"], ["བསྐལ་པ་", "kalpa"], ["ཀུན་ཏུ་", "tous"], ["མི་སྐྱོ་བར།", "enthousiaste (particule)"]],
+					[["དེ་དག་", "ces"], ["ལ་", "particule locative"], ["ཡང་", "aussi"], ["མཆོད་པ་", "offrandes"], ["རྒྱ་ཆེར་", "vaste (oblique)"], ["བགྱི།", "faire"]],
+				],
+				traduction: ["Puissé-je toujours percevoir directement les victorieux : les protecteurs et leur entourage de bodhisattvas ! Au cours de tous les kalpas à venir, puissé-je inlassablement les honorer avec de vastes offrandes !"],
+			},
+			{
+				vers: [
+					[["རྒྱལ་བ་", "vainqueurs"], ["རྣམས་", "particule de pluralisation"], ["ཀྱི་", "particule génitive"], ["དམ་པའི་", "saint (génitif)"], ["ཆོས་", "Dharma"], ["འཛིན་", "détenir"], ["ཅིང་།", "et"]],
+					[["བྱང་ཆུབ་", "éveil"], ["སྤྱོད་པ་", "conduites"], ["ཀུན་ཏུ་", "toutes"], ["སྣང་བར་", "apparaître (particule)"], ["བྱེད།", "faire"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["རྣམ་པར་", "complètement"], ["སྦྱང་བ་", "entraîner"], ["ཡང་།", "aussi"]],
+					[["མ་འོངས་", "futur"], ["བསྐལ་པ་", "kalpa"], ["ཀུན་ཏུ་", "tous"], ["སྤྱད་པར་", "s’engager dans (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Puissé-je toujours respecter le Dharma authentique et rendre pleinement manifeste la conduite de l’éveil !", "Puissé-je être rompu à la conduite excellente et la pratiquer pendant tous les kalpas à venir !"],
+			},
+			{
+				vers: [
+					[["སྲིད་པ་", "existences"], ["ཐམས་ཅད་", "toutes"], ["དུ་", "particule"], ["ཡང་", "aussi"], ["འཁོར་བ་", "samsara"], ["ན།", "si"]],
+					[["བསོད་ནམས་", "mérites"], ["ཡེ་ཤེས་", "sagesse"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["མི་ཟད་", "inépuisable"], ["བརྙེས།", "obtenir"]],
+					[["ཐབས་", "méthodes"], ["དང་", "et"], ["ཤེས་རབ་", "discernement"], ["ཏིང་འཛིན་", "samadhi"], ["རྣམ་ཐར་", "libération"], ["དང་།", "et"]],
+					[["ཡོན་ཏན་", "qualités"], ["ཀུན་", "toutes"], ["གྱི་", "particule génitive"], ["མི་ཟད་", "intarissable"], ["མཛོད་", "trésor"], ["དུ་", "particule"], ["གྱུར།", "devenir (skt. bhūta)"]],
+				],
+				traduction: ["Dans toutes mes existences, fussent-elles dans le samsara, puissé-je acquérir d’inépuisables mérites et sagesse !", "Puissent-ils devenir un trésor intarissable de qualités : les méthodes, le discernement, le samadhi et la libération !"],
+			},
+			{
+				vers: [
+					[["རྡུལ་", "atomes"], ["གཅིག་", "un"], ["སྟེང་", "dessus"], ["ན་", "particule locative"], ["རྡུལ་", "particules"], ["སྙེད་", "autant"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["ཏེ།", "et"]],
+					[["ཞིང་", "champs"], ["དེར་", "ces (locatif)"], ["བསམ་", "visualiser"], ["གྱིས་", "particule instrumentale"], ["མི་ཁྱབ་", "infinité"], ["སངས་རྒྱས་", "bouddhas"], ["རྣམས།", "particule de pluralisation"]],
+					[["སངས་རྒྱས་སྲས་", "bodhisattvas"], ["ཀྱི་", "particule génitive"], ["དབུས་", "au centre"], ["ན་", "particule locative"], ["བཞུགས་པ་", "demeurer"], ["ལ།", "datif / locatif"]],
+					[["བྱང་ཆུབ་", "éveil"], ["སྤྱད་པ་", "engager"], ["སྤྱོད་", "action"], ["ཅིང་", "et"], ["བལྟ་བར་", "voir (datif / locatif)"], ["བགྱི།", "faire"]],
+				],
+				traduction: ["Sur un atome se trouvent autant de champs purs que de particules ; dans chaque champ pur demeure une infinité de bouddhas entourés de bodhisattvas. Puissé-je les voir et mettre en œuvre leur activité éveillée !"],
+			},
+			{
+				vers: [
+					[["དེ་ལྟར་", "ainsi"], ["མ་ལུས་", "sans exception"], ["ཐམས་ཅད་", "tous"], ["ཕྱོགས་", "directions"], ["སུ་", "particule locative"], ["ཡང་།", "aussi"]],
+					[["སྐྲ་", "cheveu"], ["ཙམ་", "taille"], ["ཁྱོན་", "surface"], ["ལ་", "particule locative"], ["དུས་", "temps"], ["གསུམ་", "trois"], ["ཚད་", "mesure"], ["སྙེད་", "autant"], ["ཀྱི།", "particule génitive"]],
+					[["སངས་རྒྱས་", "bouddhas"], ["རྒྱ་མཚོ་", "océan"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["རྒྱ་མཚོ་", "océan"], ["དང་།", "et"]],
+					[["བསྐལ་པ་", "kalpa"], ["རྒྱ་མཚོ་", "océan"], ["སྤྱོད་", "action"], ["ཅིང་", "et"], ["རབ་ཏུ་", "totalement"], ["འཇུག །", "entrer"]],
+				],
+				traduction: ["Ainsi, dans toutes les directions demeurent, sur la pointe d’un cheveu, des océans de bouddhas des trois temps, des océans de champs purs et des océans de kalpas. Puissé-je pleinement m’inscrire dans cette activité [éveillée] !"],
+			},
+			{
+				vers: [
+					[["གསུང་", "parole"], ["གཅིག་", "une"], ["ཡན་ལག་", "qualité"], ["རྒྱ་མཚོའི་", "océan (génitif)"], ["སྒྲ་", "sons"], ["སྐད་", "mots"], ["ཀྱིས།", "particule instrumentale"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["དབྱངས་", "mélodieux"], ["ཡན་ལག་", "éléments"], ["རྣམ་དག་པ།", "pure"]],
+					[["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["བསམ་པ་", "concept"], ["ཇི་བཞིན་", "comme"], ["དབྱངས།", "mélodieuse"]],
+					[["སངས་རྒྱས་", "bouddhas"], ["གསུང་", "parole"], ["ལ་", "datif / locatif"], ["རྟག་ཏུ་", "toujours"], ["འཇུག་པར་", "s’engager dans (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Le son d’une seule parole du Bouddha, avec son océan de qualités, contient la gamme pure des expressions harmonieuses de tous les victorieux ; elle résonne, mélodieuse selon la compréhension de tous les êtres. Puissé-je toujours m’engager dans la parole des bouddhas !"],
+			},
+			{
+				vers: [
+					[["དུས་", "temps"], ["གསུམ་", "trois"], ["གཤེགས་པའི་", "aller (génitif)"], ["རྒྱལ་བ་", "vainqueurs"], ["ཐམས་ཅད་", "tous"], ["དག །", "pluriel"]],
+					[["འཁོར་ལོའི་", "roue (génitif)"], ["ཚུལ་", "manière"], ["རྣམས་", "pluriel"], ["རབ་ཏུ་", "complètement"], ["བསྐོར་བ་", "tourner"], ["ཡི།", "particule génitive"]],
+					[["དེ་དག་", "ces"], ["གི་", "particule génitive"], ["ཡང་", "aussi"], ["གསུང་", "parole"], ["དབྱངས་", "mélodieuse"], ["མི་ཟད་", "inépuisable"], ["ལ།", "datif / locatif"]],
+					[["བློ་", "esprit"], ["ཡི་", "particule génitive"], ["སྟོབས་", "force"], ["ཀྱིས་", "particule instrumentale"], ["བདག་", "moi"], ["ཀྱང་", "aussi"], ["རབ་ཏུ་", "complètement"], ["འཇུག །", "agir, suivre le chemin"]],
+				],
+				traduction: ["Tous les victorieux, allés dans les trois temps, tournent complètement la roue [du Dharma] de diverses façons. Puissé-je aussi, par la force de mon esprit, participer à l’expression infinie de leur parole mélodieuse !"],
+			},
+			{
+				vers: [
+					[["མ་འོངས་", "futur"], ["བསྐལ་པ་", "kalpa"], ["ཐམས་ཅད་", "tous"], ["འཇུག་པར་", "entrer"], ["ཡང་།", "aussi"]],
+					[["སྐད་ཅིག་", "instant"], ["གཅིག་", "un"], ["གིས་", "particule ergative"], ["བདག་", "moi"], ["ཀྱང་", "aussi"], ["འཇུག་པར་", "entrer"], ["བགྱི།", "faire (honorifique)"]],
+					[["གང་ཡང་", "que"], ["བསྐལ་པ་", "kalpa"], ["དུས་", "temps"], ["གསུམ་", "trois"], ["ཚད་", "moments"], ["དེ་དག །", "ces"]],
+					[["སྐད་ཅིག་", "instant"], ["ཆ་ཤས་", "fraction"], ["ཀྱིས་", "particule ergative"], ["ནི་", "particule emphatique"], ["ཞུགས་པར་", "demeurer (datif / locatif)"], ["སྤྱད།", "s’engager dans (futur)"]],
+				],
+				traduction: ["Puissé-je, en un seul instant, éprouver tous les kalpas à venir !", "Puissé-je m’inscrire, en une fraction de seconde, dans tous les kalpas des trois temps !"],
+			},
+			{
+				vers: [
+					[["དུས་", "temps"], ["གསུམ་", "trois"], ["གཤེགས་པ་", "aller"], ["མི་", "humain"], ["ཡི་", "particule génitive"], ["སེང་གེ་", "lion"], ["གང་།", "qui"]],
+					[["དེ་དག་", "ces"], ["སྐད་ཅིག་", "instant"], ["གཅིག་", "un"], ["ལ་", "datif"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["བལྟ།", "voir"]],
+					[["རྟག་ཏུ་", "toujours"], ["དེ་དག་", "ces"], ["གི་", "particule génitive"], ["ནི་", "particule emphatique"], ["སྤྱོད་ཡུལ་", "sphère"], ["ལ།", "datif / locatif"]],
+					[["སྒྱུ་མར་", "illusion (oblique)"], ["གྱུར་པའི་", "transformer (génitif)"], ["རྣམ་ཐར་", "libération"], ["སྟོབས་", "force"], ["ཀྱིས་", "particule instrumentale"], ["འཇུག །", "s’engager"]],
+				],
+				traduction: ["Puissé-je, en un seul instant, percevoir tous les lions parmi les hommes [apparus dans] les trois temps !", "Par la force de la libération qui transforme tout en illusion, puissé-je m’engager pour toujours dans leur sphère d’expérience !"],
+			},
+			{
+				vers: [
+					[["གང་ཡང་", "tout"], ["དུས་", "temps"], ["གསུམ་", "trois"], ["དག་", "pluriel"], ["གི་", "particule génitive"], ["ཞིང་", "monde"], ["བཀོད་པ།", "déploiement, arrangement, manifestation"]],
+					[["དེ་དག་", "ces"], ["རྡུལ་", "particule"], ["གཅིག་", "une"], ["སྟེང་", "dessus"], ["དུ་", "particule locative"], ["མངོན་པར་", "manifeste (particule)"], ["བསྒྲུབ།", "accomplir, réaliser"]],
+					[["དེ་ལྟར་", "de cette façon"], ["མ་ལུས་", "sans exception"], ["ཕྱོགས་", "directions"], ["རྣམས་", "particule de pluralisation"], ["ཐམས་ཅད་", "toutes"], ["དུ།", "particule locative"]],
+					[["རྒྱལ་བ་", "vainqueurs"], ["དག་", "pluriel"], ["གི་", "particule génitive"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["བཀོད་", "déploiement"], ["ལ་", "particule locative"], ["འཇུག །", "s’engager dans"]],
+				],
+				traduction: ["Le déploiement des mondes des trois temps est manifeste sur une seule particule. Puissé-je ainsi pénétrer le déploiement des terres de tous les victorieux dans toutes les directions, sans exception !"],
+			},
+			{
+				vers: [
+					[["གང་ཡང་", "tout"], ["མ་", "pas"], ["བྱོན་", "parvenir"], ["འཇིག་རྟེན་", "monde"], ["སྒྲོན་མ་", "flambeau"], ["རྣམས།", "particule de pluralisation"]],
+					[["དེ་དག་", "ces"], ["རིམ་པར་", "étape (particule)"], ["འཚང་རྒྱ་", "atteindre l’illumination"], ["འཁོར་ལོ་", "roue"], ["བསྐོར།", "tourner"]],
+					[["མྱ་ངན་འདས་པ་", "au-delà de la souffrance"], ["རབ་ཏུ་", "complet"], ["ཞི་", "paix"], ["མཐའ་", "ultime"], ["སྟོན།", "révéler, enseigner"]],
+					[["མགོན་པོ་", "protecteurs"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["དྲུང་དུ་", "en présence de"], ["བདག་", "moi"], ["མཆིའོ།", "être (particule finale)"]],
+				],
+				traduction: ["Les flambeaux des univers non encore parvenus s’éveilleront tous pas à pas, tourneront la roue [du Dharma] et révéleront la paix ultime, l’au-delà de la souffrance. Puissé-je être en présence de tous ces protecteurs !"],
+			},
+			{
+				vers: [
+					[["ཀུན་", "tous"], ["ནས་", "particule ablative"], ["མྱུར་བའི་", "rapide (génitif)"], ["རྫུ་འཕྲུལ་", "pouvoir miraculeux"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["དང་།", "et"]],
+					[["ཀུན་", "tous"], ["ནས་", "particule ablative"], ["སྒོ་", "approche"], ["ཡི་", "particule génitive"], ["ཐེག་པའི་", "véhicule (génitif)"], ["སྟོབས་", "force"], ["དག་", "pluriel"], ["དང་།", "et"]],
+					[["ཀུན་ཏུ་", "toutes"], ["ཡོན་ཏན་", "qualités"], ["སྤྱོད་པའི་", "pratique (génitif)"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["དང་།", "et"]],
+					[["ཀུན་ཏུ་ཁྱབ་པ་", "universelle"], ["བྱམས་པ་", "bienveillance"], ["དག་", "pluriel"], ["གི་", "particule génitive"], ["སྟོབས།", "force"]],
+					[["ཀུན་", "tous"], ["ནས་", "particule ablative"], ["དགེ་བའི་", "vertu (génitif)"], ["བསོད་ནམས་", "mérites"], ["སྟོབས་", "force"], ["དག་", "pluriel"], ["དང་།", "et"]],
+					[["ཆགས་པ་", "attache"], ["མེད་པར་", "sans (datif / locatif)"], ["གྱུར་པའི་", "devenir (génitif)"], ["ཡེ་ཤེས་", "sagesse"], ["སྟོབས།", "force"]],
+					[["ཤེས་རབ་", "prajna, connaissance"], ["ཐབས་", "moyens"], ["དང་", "et"], ["ཏིང་འཛིན་", "absorption méditative"], ["སྟོབས་", "force"], ["དག་", "pluriel"], ["གིས།", "particule instrumentale"]],
+					[["བྱང་ཆུབ་", "éveil"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["ཡང་དག་", "parfaitement"], ["སྒྲུབ་པར་", "accomplir (particule)"], ["བྱེད།", "faire"]],
+				],
+				traduction: ["Grâce aux forces de la célérité des prodiges, aux forces des approches multiples des yanas, aux forces de la pratique [dotée] de toutes les qualités, aux forces de la bienveillance universelle, aux forces des mérites de la vertu parfaite, aux forces de la sagesse sans attaches, aux forces du discernement, des moyens et de l’absorption méditative, puissé-je accomplir avec excellence les forces de l’éveil !"],
+			},
+			{
+				vers: [
+					[["ལས་", "karma"], ["ཀྱི་", "particule génitive"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["ཡོངས་སུ་", "complètement"], ["དག་", "pures"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["ཉོན་མོངས་", "afflictions"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["ཀུན་ཏུ་", "toutes"], ["འཇོམས་པར་བྱེད།", "vaincre (combinaison indiquant le présent)"]],
+					[["བདུད་", "maras"], ["ཀྱི་", "particule génitive"], ["སྟོབས་", "force"], ["རྣམས་", "particule de pluralisation"], ["སྟོབས་", "force"], ["མེད་", "ne pas"], ["རབ་", "complet"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྟོབས་", "force"], ["ནི་", "particule emphatique"], ["རྫོགས་པར་", "accomplir (datif / locatif)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Puissé-je complètement purifier les forces du karma, terrasser toutes les forces des afflictions, réduire à néant les forces des maras et mener la force de la conduite excellente à sa plénitude !"],
+			},
+			{
+				vers: [
+					[["ཞིང་", "champs"], ["རྣམས་", "pluriel"], ["རྒྱ་མཚོ་", "océan"], ["རྣམ་པར་", "complètement"], ["དག་", "purs"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["སེམས་ཅན་", "êtres"], ["རྒྱ་མཚོ་", "océan"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["རྣམ་པར་", "complètement (particule)"], ["སྒྲོལ།", "libérer"]],
+					[["ཆོས་", "Dharma"], ["རྣམས་", "pluriel"], ["རྒྱ་མཚོ་", "océan"], ["རབ་ཏུ་", "complet (datif / locatif)"], ["མཐོང་", "voir"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["ཡེ་ཤེས་", "sagesse"], ["རྒྱ་མཚོ་", "océan"], ["རབ་ཏུ་", "complètement"], ["རྟོགས་པར་བྱེད།", "réaliser (combinaison indiquant le présent)"]],
+					[["སྤྱོད་པ་", "conduite"], ["རྒྱ་མཚོ་", "océan"], ["རྣམ་པར་", "complètement"], ["དག་", "pur"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["སྨོན་ལམ་", "aspiration"], ["རྒྱ་མཚོ་", "océan"], ["ཡོངས་སུ་", "complètement"], ["རྫོགས་པར་བྱེད།", "accomplir (combinaison indiquant le présent)"]],
+					[["སངས་རྒྱས་", "bouddhas"], ["རྒྱ་མཚོ་", "océan"], ["རབ་ཏུ་", "complètement"], ["མཆོད་", "offrandes"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["བསྐལ་པ་", "kalpa"], ["རྒྱ་མཚོར་", "océan"], ["མི་སྐྱོ་", "sans fatigue"], ["སྤྱད་པར་", "pratiquer (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Puissé-je purifier des océans de mondes, libérer entièrement des océans d’êtres sensibles, révéler des océans de Dharma, intégrer pleinement des océans de sagesse, sublimer des océans de conduites, exaucer à la perfection des océans d’aspirations, couvrir d’offrandes des océans de bouddhas et pratiquer sans faillir pendant des océans de kalpas !"],
+			},
+			{
+				vers: [
+					[["གང་ཡང་", "tout"], ["དུས་", "temps"], ["གསུམ་", "trois"], ["གཤེགས་པའི་", "aller (génitif)"], ["རྒྱལ་བ་", "vainqueurs"], ["ཡི།", "particule génitive"]],
+					[["བྱང་ཆུབ་", "éveil"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspirations"], ["བྱེ་བྲག་", "spécifiques"], ["རྣམས།", "particule de pluralisation"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པས་", "conduite (instrumental)"], ["བྱང་ཆུབ་", "éveil"], ["སངས་རྒྱས་", "bouddha"], ["ནས།", "particule ablative"]],
+					[["དེ་ཀུན་", "celles-ci"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["མ་ལུས་", "sans exception"], ["རྫོགས་པར་", "accomplir (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Dès que j’aurai atteint l’état de bouddha grâce à la conduite excellente, puissé-je parfaitement accomplir toutes les aspirations spécifiques de l’activité éveillée exprimées par les victorieux allés en les trois temps !"],
+			},
+			{
+				vers: [
+					[["རྒྱལ་བ་", "vainqueurs"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["སྲས་", "fils"], ["ཀྱི་", "particule génitive"], ["ཐུ་བོ་པ།", "aîné"]],
+					[["གང་", "qui"], ["གི་", "particule génitive"], ["མིང་", "nom"], ["ནི་", "particule emphatique"], ["ཀུན་ཏུ་བཟང་", "Samantabhadra"], ["ཞེས་བྱ།", "connu sous le nom de"]],
+					[["མཁས་པ་", "habile, sage"], ["དེ་", "ce"], ["དང་", "préposition verbale"], ["མཚུངས་པར་", "égal (particule)"], ["སྤྱད་པའི་", "faire (génitif)"], ["ཕྱིར།", "car"]],
+					[["དགེ་བ་", "vertus"], ["འདི་དག་", "ces"], ["ཐམས་ཅད་", "toutes"], ["རབ་ཏུ་", "complètement"], ["བསྔོ།", "dédier"]],
+				],
+				traduction: ["Le fils aîné des victorieux est connu sous le nom de Samantabhadra. Afin d’égaler son habileté, je dédie parfaitement toutes ces vertus."],
+			},
+			{
+				vers: [
+					[["ལུས་", "corps"], ["དང་", "et"], ["ངག་", "parole"], ["དང་", "et"], ["ཡིད་", "esprit"], ["ཀྱང་", "aussi"], ["རྣམ་དག་", "pur"], ["ཅིང་།", "et"]],
+					[["སྤྱོད་པ་", "conduite"], ["རྣམ་དག་", "pur"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["ཡོངས་", "complet"], ["དག་པ།", "pur"]],
+					[["བསྔོ་བའང་", "dédicace (et)"], ["བཟང་པོ་", "excellente"], ["མཁས་པ་", "habileté"], ["ཅི་", "quoi"], ["འདྲ་བ།", "semblable"]],
+					[["དེ་འདྲར་", "ainsi"], ["བདག་", "moi"], ["ཀྱང་", "aussi"], ["དེ་", "cela"], ["དང་", "préposition verbale"], ["མཚུངས་པར་", "égal (particule)"], ["ཤོག །", "puisse"]],
+				],
+				traduction: ["Puissé-je être comparable à Samantabhadra : à son corps, sa parole et son esprit immaculés, à sa conduite pure, à ses champs purs, et à son habileté excellente à reverser les mérites !"],
+			},
+			{
+				vers: [
+					[["ཀུན་ནས་", "complètement"], ["དགེ་བ་", "vertueuse"], ["བཟང་པོ་", "excellente"], ["སྤྱད་པའི་", "conduite (génitif)"], ["ཕྱིར།", "à cause"]],
+					[["འཇམ་དཔལ་", "Mañjuśrī"], ["གྱི་", "particule génitive"], ["ནི་", "particule emphatique"], ["སྨོན་ལམ་", "aspiration"], ["སྤྱད་པར་", "s’engager dans (futur)"], ["བགྱི།", "faire (honorifique)"]],
+					[["མ་འོངས་", "futur"], ["བསྐལ་པ་", "kalpas"], ["ཀུན་ཏུ་", "tous (datif)"], ["མི་སྐྱོ་བར།", "inlassable"]],
+					[["དེ་", "cela"], ["ཡི་", "particule génitive"], ["བྱ་བ་", "activité"], ["མ་ལུས་", "sans exception"], ["རྫོགས་པར་", "accomplir (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Je m’engagerai dans les prières d’aspiration de Mañjuśrī, afin d’avoir une conduite excellente, en tous points vertueuse. J’accomplirai, sans répit, chacune de ses activités, au cours de tous les kalpas à venir !"],
+			},
+			{
+				vers: [
+					[["སྤྱོད་པ་", "actes"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["ཚད་", "limitations"], ["ཡོད་མ་", "il n’y a pas"], ["གྱུར་", "transformation"], ["ཅིག །", "optatif"]],
+					[["ཡོན་ཏན་", "qualités"], ["རྣམས་", "particule de pluralisation"], ["ཀྱང་", "aussi"], ["ཚད་", "mesure, limite"], ["བཟུང་", "saisir"], ["མེད་པར་", "pas"], ["ཤོག །", "puisse (optatif)"]],
+					[["སྤྱོད་པ་", "activités"], ["ཚད་མེད་པ་", "sans mesure"], ["ལ་", "particule locative"], ["གནས་", "demeurer"], ["ནས་", "particule ablative"], ["ཀྱང་།", "aussi"]],
+					[["དེ་དག་", "ces"], ["འཕྲུལ་པ་", "manifestations"], ["ཐམས་ཅད་", "tous"], ["འཚལ་བར་", "connaître (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Puissent mes actes être sans limitations et mes qualités sans attaches !", "Puissé-je m’engager dans des activités sans mesure et connaître tous leurs déploiements !"],
+			},
+			{
+				vers: [
+					[["ནམ་མཁའི་", "espace (génitif)"], ["མཐར་ཐུག་", "jusqu’à la limite"], ["གྱུར་པ་", "être, devenir"], ["ཇི་ཙམ་པར།", "tout comme (locatif)"]],
+					[["སེམས་ཅན་", "les êtres"], ["མ་ལུས་", "(au) complet"], ["མཐའ་ཡས་", "illimité"], ["དེ་བཞིན་", "comme (cela)"], ["ཏེ།", "et"]],
+					[["ཇི་ཙམ་", "autant que"], ["ལས་", "karmas"], ["དང་", "et"], ["ཉོན་མོངས་", "afflictions"], ["མཐར་", "sans limite (particule)"], ["གྱུར་པ།", "être, devenir"]],
+					[["བདག་", "moi"], ["གི་", "particule génitive"], ["སྨོན་ལམ་", "souhaits"], ["མཐའ་", "sans limite"], ["ཡང་", "aussi"], ["དེ་ཙམ་", "autant que"], ["མོ།", "particule finale (le concluant remplace ici le verbe être)"]],
+				],
+				traduction: ["À l’image de l’espace qui s’étend sans fin, le nombre d’êtres est illimité, leurs karmas et leurs afflictions sont incommensurables, mes prières de souhait le sont donc aussi !"],
+			},
+			{
+				vers: [
+					[["གང་ཡང་", "tout"], ["ཕྱོགས་", "directions"], ["བཅུའི་", "dix (génitif)"], ["ཞིང་", "champs"], ["རྣམས་", "particule de pluralisation"], ["མཐའ་ཡས་པ།", "infinité"]],
+					[["རིན་ཆེན་", "joyaux"], ["བརྒྱན་", "orner"], ["ཏེ་", "et"], ["རྒྱལ་བ་", "vainqueurs"], ["རྣམས་", "particule de pluralisation"], ["ལ་", "particule locative"], ["ཕུལ།", "offrir"]],
+					[["ལྷ་", "dieux"], ["དང་", "et"], ["མི་", "hommes"], ["ཡི་", "particule génitive"], ["བདེ་བའི་", "félicité (génitif)"], ["མཆོག་", "sublime"], ["རྣམས་", "particule de pluralisation"], ["ཀྱང་།", "aussi"]],
+					[["ཞིང་གི་རྡུལ་སྙེད་", "autant qu’il y a d’atomes dans l’univers"], ["བསྐལ་པར་", "kalpa (datif / locatif)"], ["ཕུལ་བ་", "offrir"], ["བས།", "meilleur"]],
+					[["གང་", "qui"], ["གིས་", "particule ergative"], ["བསྔོ་བའི་", "dédicace (génitif)"], ["རྒྱལ་པོ་", "reine"], ["འདི་", "cette"], ["ཐོས་", "entendre"], ["ནས།", "particule ablative"]],
+					[["བྱང་ཆུབ་", "éveil"], ["མཆོག་", "suprême"], ["གི་", "particule génitive"], ["རྗེས་སུ་", "plus tard"], ["རབ་", "pleinement"], ["མོས་", "aspirer à"], ["ཤིང་།", "et"]],
+					[["ལན་", "fois"], ["གཅིག་", "une"], ["ཙམ་", "juste"], ["ཡང་", "aussi"], ["དད་པ་", "foi"], ["བསྐྱེད་པ་", "naître"], ["ན།", "particule oblique"]],
+					[["བསོད་ནམས་", "mérite"], ["དམ་པའི་", "sublime (génitif)"], ["མཆོག་", "suprême"], ["ཏུ་", "particule locative"], ["འདི་", "cela"], ["འགྱུར་རོ།", "devenir (particule finale)"]],
+				],
+				traduction: ["Nous pourrions offrir aux victorieux l’infinité des terres des dix directions parées de joyaux, nous pourrions leur offrir les plaisirs suprêmes des dieux et des hommes pendant des kalpas aussi nombreux que les particules des univers, mais ceux qui ont entendu cette reine des dédicaces, qui sont vraiment déterminés à suivre l’éveil suprême et qui ont généré une foi véritable, ne serait-ce qu’une seule fois, possèdent des mérites exceptionnels bien plus éminents !"],
+			},
+			{
+				vers: [
+					[["གང་", "qui"], ["གིས་", "particule ergative"], ["བཟང་", "excellente"], ["སྤྱོད་", "conduite"], ["སྨོན་ལམ་", "aspiration"], ["འདི་", "cette"], ["བཏབ་པས།", "réciter (instrumental)"]],
+					[["དེས་", "cela (instrumental)"], ["ནི་", "particule emphatique"], ["ངན་སོང་", "destinées mauvaises"], ["ཐམས་ཅད་", "toutes"], ["སྤོང་བར་", "se détourner de (particule)"], ["འགྱུར།", "devenir"]],
+					[["དེས་", "cela (instrumental)"], ["ནི་", "particule emphatique"], ["གྲོགས་པོ་ངན་པ་", "amis néfastes"], ["སྤངས་པ་ཡིན།", "abandonnera"]],
+					[["སྣང་བ་མཐའ་ཡས་", "Amitabha"], ["དེ་", "cela"], ["ཡང་", "aussi"], ["དེས་", "cela (instrumental)"], ["མྱུར་", "rapide"], ["མཐོང་།", "voir"]],
+				],
+				traduction: ["Ceux qui pratiquent ces aspirations de la conduite excellente se détourneront des renaissances dans les destinées mauvaises, rompront tout lien avec des compagnons défavorables et rencontreront rapidement Amitabha."],
+			},
+			{
+				vers: [
+					[["དེ་དག་", "cela"], ["རྙེད་པ་", "biens"], ["རབ་", "absolument"], ["རྙེད་", "obtenir"], ["བདེ་བར་", "heureux (particule)"], ["འཚོ།", "vivre"]],
+					[["མི་", "humaine"], ["ཚེ་", "vie"], ["འདིར་", "ici"], ["ཡང་", "aussi"], ["དེ་དག་", "cela"], ["ལེགས་པར་", "digne, heureux"], ["འོང་།", "arriver"]],
+					[["ཀུན་ཏུ་བཟང་པོ་", "Samantabhadra"], ["དེ་", "cela"], ["ཡང་", "aussi"], ["ཅི་", "quoi"], ["འདྲ་བར།", "semblable (oblique)"]],
+					[["དེ་དག་", "cela"], ["རིང་པོར་", "longtemps (datif)"], ["མི་", "pas"], ["ཐོགས་", "obstrué"], ["དེ་བཞིན་", "comme cela"], ["འགྱུར།", "devenir"]],
+				],
+				traduction: ["Ils disposeront du nécessaire et vivront heureux, le bonheur régnera en cette vie même. Ils deviendront sans tarder similaires en tous points à Samantabhadra."],
+			},
+			{
+				vers: [
+					[["མཚམས་མེད་", "incommensurables"], ["ལྔ་པོ་", "cinq"], ["དག་", "pluriel"], ["གི་", "particule génitive"], ["སྡིག་པ་", "actes néfastes"], ["རྣམས།", "particule de pluralisation"]],
+					[["གང་", "qui"], ["གིས་", "particule ergative"], ["མི་ཤེས་", "ignorance"], ["དབང་", "pouvoir"], ["གིས་", "particule instrumentale"], ["བྱས་པ་", "réalisé"], ["དག །", "pluriel"]],
+					[["དེ་", "cela"], ["ཡིས་", "particule instrumentale"], ["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["འདི་", "cette"], ["བརྗོད་", "réciter"], ["ན།", "si"]],
+					[["མྱུར་དུ་", "rapidement"], ["མ་ལུས་", "tous"], ["ཡོངས་སུ་", "complètement"], ["བྱང་བར་", "purifier (particule)"], ["འགྱུར།", "devenir"]],
+				],
+				traduction: ["Si ceux qui ont commis, sous l’emprise de l’ignorance, les méfaits des cinq actes incommensurables, récitent cette Conduite excellente, ils seront tous rapidement et entièrement purifiés."],
+			},
+			{
+				vers: [
+					[["ཡེ་ཤེས་", "sagesse"], ["དང་", "et"], ["ནི་", "particule emphatique"], ["གཟུགས་", "corps"], ["དང་", "et"], ["མཚན་", "marques"], ["རྣམས་", "particule de pluralisation"], ["དང་།", "et"]],
+					[["རིགས་", "famille"], ["དང་", "et"], ["ཁ་དོག་", "belle apparence, teint"], ["རྣམས་", "pluriel"], ["དང་", "et"], ["ལྡན་པར་", "doté de (particule)"], ["འགྱུར།", "devenir"]],
+					[["བདུད་", "maras"], ["དང་", "et"], ["མུ་སྟེགས་", "hérétiques"], ["མང་པོས་", "beaucoup (ergatif)"], ["དེ་", "cela"], ["མི་ཐུབ།", "incapable"]],
+					[["འཇིག་རྟེན་", "monde"], ["གསུམ་པོ་", "trois"], ["ཀུན་", "tous"], ["ནའང་", "et"], ["མཆོད་པར་", "honorer (particule)"], ["འགྱུར།", "devenir"]],
+				],
+				traduction: ["Ils obtiendront la sagesse, un corps [splendide] et les marques excellentes, seront de noble famille et pleins d’éclat. Les nombreux maras et hérétiques seront impuissants face à eux, ils seront honorés partout dans les trois mondes."],
+			},
+			{
+				vers: [
+					[["བྱང་ཆུབ་", "éveil"], ["ཤིང་", "arbre"], ["དབང་", "Bodhi"], ["དྲུང་དུ་", "au pied de"], ["དེ་", "cela"], ["མྱུར་", "rapide"], ["འགྲོ།", "aller"]],
+					[["སོང་", "partir"], ["ནས་", "particule ablative"], ["སེམས་ཅན་", "êtres"], ["ཕན་", "le bien"], ["ཕྱིར་", "afin de"], ["དེར་", "cela (locatif)"], ["འདུག་", "s’asseoir"], ["སྟེ།", "et"]],
+					[["བྱང་ཆུབ་", "éveillé"], ["སངས་རྒྱས་", "Bouddha"], ["འཁོར་ལོ་", "roue"], ["རབ་ཏུ་", "complètement"], ["བསྐོར།", "tourner"]],
+					[["བདུད་", "mara"], ["རྣམས་", "particule de pluralisation"], ["སྡེ་", "légion"], ["དང་བཅས་པ་", "accompagné de"], ["ཐམས་ཅད་", "tous"], ["བཏུལ།", "soumettre"]],
+				],
+				traduction: ["Ils se rendront rapidement devant l’arbre de l’éveil et s’y établiront pour le bien des êtres sensibles. Bouddhas éveillés, ils tourneront la roue [du Dharma], l’emportant sur tous les maras et leurs légions."],
+			},
+			{
+				vers: [
+					[["གང་ཡང་", "tout"], ["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspiration"], ["འདི།", "cette"]],
+					[["འཆང་བ་", "tenir"], ["དང་", "et"], ["ནི་", "particule emphatique"], ["སྟོན་", "exposer"], ["ཏམ་", "ou"], ["ཀློག་", "lire"], ["ན་", "si"], ["ཡང་།", "aussi"]],
+					[["དེ་", "cela"], ["ཡི་", "particule génitive"], ["རྣམ་པར་", "complètement (datif / locatif)"], ["སྨིན་པའང་", "mûrissement (et)"], ["སངས་རྒྱས་", "bouddha"], ["མཁྱེན།", "connaître"]],
+					[["བྱང་ཆུབ་", "éveil"], ["མཆོག་", "suprême"], ["ལ་", "particule locative"], ["སོམ་ཉི་", "doute"], ["མ་", "négation"], ["བྱེད་", "faire"], ["ཅིག །", "jussif"]],
+				],
+				traduction: ["Seul un bouddha connaît le plein mûrissement karmique de celui qui respecte, expose ou lit cette prière de la conduite excellente. C’est le suprême éveil, n’ayez aucun doute !"],
+			},
+			{
+				vers: [
+					[["འཇམ་དཔལ་", "Mañjuśrī"], ["དཔའ་བོས་", "courageux (ergatif)"], ["ཇི་ལྟར་", "tel que"], ["མཁྱེན་པ་", "comprendre, connaître"], ["དང་།", "et"]],
+					[["ཀུན་ཏུ་བཟང་པོ་", "Samantabhadra"], ["དེ་ཡང་", "de plus"], ["དེ་བཞིན་", "de la même façon"], ["ཏེ།", "et"]],
+					[["དེ་དག་", "ces"], ["ཀུན་", "tous"], ["གྱི་", "particule génitive"], ["རྗེས་སུ་", "à la suite"], ["བདག་", "moi"], ["སློབ་", "apprendre, entraîner"], ["ཅིང་།", "et"]],
+					[["དགེ་བ་", "vertus"], ["འདི་དག་", "ces"], ["ཐམས་ཅད་", "toutes"], ["རབ་ཏུ་", "complètement"], ["བསྔོ།", "dédier"]],
+				],
+				traduction: ["Puissé-je m’entraîner en suivant l’exemple de Mañjuśrī avec sa connaissance et sa bravoure, et de Samantabhadra [aux qualités] identiques, et reverser complètement toutes ces vertus !"],
+			},
+			{
+				vers: [
+					[["དུས་", "temps"], ["གསུམ་", "trois"], ["གཤེགས་པའི་", "aller (génitif)"], ["རྒྱལ་བ་", "vainqueurs"], ["ཐམས་ཅད་", "tous"], ["ཀྱིས།", "particule ergative"]],
+					[["བསྔོ་བ་", "dédicace"], ["གང་", "que"], ["ལ་", "particule oblique"], ["མཆོག་", "suprême"], ["ཏུ་", "particule oblique"], ["བསྔགས་པ་", "faire l’éloge"], ["དེས།", "cela (instrumental)"]],
+					[["བདག་", "moi"], ["གི་", "particule génitive"], ["དགེ་བའི་", "vertu (génitif)"], ["རྩ་བ་", "racine"], ["འདི་", "cela"], ["ཀུན་", "tous"], ["ཀྱང་།", "aussi"]],
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་", "conduite"], ["ཕྱིར་", "afin de"], ["རབ་ཏུ་", "complètement"], ["བསྔོ་བར་", "dédier (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Tous les victorieux, allés en les trois temps, font l’éloge suprême de cette réversion [des mérites], je dédie ainsi entièrement à la conduite excellente tout mon potentiel de vertu !"],
+			},
+			{
+				vers: [
+					[["བདག་", "moi"], ["ནི་", "particule emphatique"], ["འཆི་བའི་", "mort (génitif)"], ["དུས་", "moment"], ["བྱེད་", "venir à"], ["གྱུར་པ་", "devenir"], ["ན།", "datif"]],
+					[["སྒྲིབ་པ་", "voiles"], ["ཐམས་ཅད་", "tous"], ["དག་", "pluriel"], ["ནི་", "particule emphatique"], ["ཕྱིར་", "afin de"], ["བསལ་", "enlever"], ["ཏེ།", "et"]],
+					[["མངོན་སུམ་", "manifeste"], ["སྣང་བ་མཐའ་ཡས་", "Amitabha"], ["དེ་", "celui"], ["མཐོང་", "voir"], ["ནས།", "particule ablative"]],
+					[["བདེ་བ་ཅན་", "Sukhavati"], ["གྱི་", "particule génitive"], ["ཞིང་", "champs"], ["དེར་", "celui (oblique)"], ["རབ་ཏུ་", "complètement"], ["འགྲོ།", "aller"]],
+				],
+				traduction: ["Quand viendra le moment de mourir et que tous mes voiles à présent purifiés disparaîtront, puissé-je rencontrer Amitabha en personne et atteindre la terre de Sukhavati !"],
+			},
+			{
+				vers: [
+					[["དེར་", "cela (oblique)"], ["སོང་", "parti"], ["ནས་", "particule ablative"], ["ནི་", "particule emphatique"], ["སྨོན་ལམ་", "aspirations"], ["འདི་དག་", "ces"], ["ཀྱང་།", "aussi"]],
+					[["ཐམས་ཅད་", "tous"], ["མ་ལུས་", "sans exception"], ["མངོན་དུ་", "manifeste (oblique)"], ["འགྱུར་བར་", "devenir (datif / locatif)"], ["ཤོག །", "puisse"]],
+					[["དེ་དག་", "cela"], ["མ་ལུས་", "sans exception"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["ཡོངས་སུ་", "complètement"], ["བཀང་།", "combler"]],
+					[["འཇིག་རྟེན་", "monde"], ["ཇི་སྲིད་", "aussi longtemps que"], ["སེམས་ཅན་", "les êtres"], ["ཕན་པར་", "bien (particule)"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Une fois là-bas, puissent ces aspirations se réaliser toutes sans exception ! Puissé-je parfaire chacune d’elles et aider les êtres aussi longtemps qu’il y aura des mondes !"],
+			},
+			{
+				vers: [
+					[["རྒྱལ་བའི་", "vainqueurs (génitif)"], ["དཀྱིལ་འཁོར་", "mandala"], ["བཟང་", "excellent"], ["ཞིང་", "et"], ["དགའ་བ་", "joyeux"], ["དེར།", "ce (oblique)"]],
+					[["པདྨོ་", "lotus"], ["དམ་པ་", "pur"], ["ཤིན་ཏུ་", "absolument"], ["མཛེས་", "magnifique"], ["ལས་", "particule ablative"], ["སྐྱེས།", "naître"]],
+					[["སྣང་བ་མཐའ་ཡས་", "Amitabha"], ["རྒྱལ་བས་", "vainqueurs (ergatif)"], ["མངོན་སུམ་", "manifeste"], ["དུ།", "particule locative"]],
+					[["ལུང་བསྟན་པ་", "prédire"], ["ཡང་", "aussi"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["དེར་", "cela (oblique)"], ["ཐོབ་", "obtenir"], ["ཤོག །", "puisse (optatif)"]],
+				],
+				traduction: ["Puissé-je naître au cœur d’un lotus pur, en tous points merveilleux, dans le joyeux et excellent environnement des bouddhas ! Puissé-je alors recevoir la révélation prophétique du victorieux Amitabha en personne !"],
+			},
+			{
+				vers: [
+					[["དེར་", "cela (oblique)"], ["ནི་", "particule emphatique"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["ལུང་བསྟན་", "révélation prophétique"], ["རབ་", "parfait"], ["ཐོབ་", "obtenir"], ["ནས།", "particule ablative"]],
+					[["སྤྲུལ་པ་", "émanations"], ["མང་པོ་", "beaucoup"], ["བྱེ་བ་ཕྲག་བརྒྱ་", "centaines de millions"], ["ཡིས།", "particule instrumentale"]],
+					[["བློ་", "esprit"], ["ཡི་", "particule génitive"], ["སྟོབས་", "force"], ["ཀྱིས་", "particule instrumentale"], ["ཕྱོགས་", "directions"], ["བཅུ་", "dix"], ["རྣམས་", "particule de pluralisation"], ["སུ་", "particule locative"], ["ཡང་།", "aussi"]],
+					[["སེམས་ཅན་", "les êtres"], ["རྣམས་", "particule de pluralisation"], ["ལ་", "particule de but"], ["ཕན་པ་", "bien"], ["མང་པོ་", "beaucoup"], ["བགྱི།", "faire (honorifique)"]],
+				],
+				traduction: ["Une fois cette prophétie parfaitement actualisée, puissé-je par la force de mon esprit et avec des centaines de millions d’émanations, œuvrer de multiples façons dans les directions pour le bien des êtres !"],
+			},
+			{
+				vers: [
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspiration"], ["བཏབ་པ་", "réciter"], ["ཡི།", "particule génitive"]],
+					[["དགེ་བ་", "vertu"], ["ཅུང་ཟད་", "le peu"], ["བདག་", "moi"], ["གིས་", "particule ergative"], ["ཅི་", "que"], ["བསགས་པ།", "accumuler"]],
+					[["དེས་", "cela (instrumental)"], ["ནི་", "particule emphatique"], ["འགྲོ་བའི་", "les êtres (génitif)"], ["སྨོན་ལམ་", "souhaits"], ["དགེ་བ་", "vertueux"], ["རྣམས།", "pluriel"]],
+					[["སྐད་ཅིག་", "instant"], ["གཅིག་", "un"], ["གིས་", "particule ergative"], ["ཐམས་ཅད་", "tous"], ["འབྱོར་བར་", "obtenir"], ["ཤོག །", "optatif"]],
+				],
+				traduction: ["Aussi infime que soit la vertu que j’ai accumulée en récitant ces Aspirations à la conduite excellente, puissent les souhaits vertueux des êtres s’accomplir tous en l’espace d’un instant !"],
+			},
+			{
+				vers: [
+					[["བཟང་པོ་", "excellente"], ["སྤྱོད་པ་", "conduite"], ["ཡོངས་སུ་", "complètement"], ["བསྔོས་པ་", "dédicace"], ["ལས།", "particule ablative"]],
+					[["བསོད་ནམས་", "mérites"], ["མཐའ་ཡས་", "infini"], ["དམ་པ་", "sublime"], ["གང་", "qui"], ["ཐོབ་", "obtenir"], ["དེས།", "cela (instrumental)"]],
+					[["འགྲོ་བ་", "les êtres"], ["སྡུག་བསྔལ་", "souffrance"], ["ཆུ་བོར་", "rivière (locatif)"], ["བྱིང་བ་", "coulé"], ["རྣམས།", "particule de pluralisation"]],
+					[["འོད་དཔག་མེད་པའི་", "Amitabha (génitif)"], ["གནས་", "lieu"], ["རབ་", "excellent"], ["འཐོབ་པར་", "atteindre"], ["ཤོག །", "optatif"]],
+				],
+				traduction: ["Grâce aux mérites authentiques et incommensurables obtenus en dédiant pleinement cette conduite excellente, puissent les êtres noyés dans les méandres de la souffrance accéder au domaine d’Amitabha."],
+			},
+			{
+				vers: [
+					[["སྨོན་ལམ་", "aspirations"], ["རྒྱལ་པོ་", "souveraines"], ["འདི་དག་", "ces"], ["མཆོག་", "sublime"], ["གི་", "particule génitive"], ["གཙོ།", "excellent"]],
+					[["མཐའ་ཡས་", "infinité"], ["འགྲོ་བ་", "les êtres"], ["ཀུན་", "tous"], ["ལ་", "particule de but"], ["ཕན་", "bien"], ["བྱེད་", "faire"], ["ཅིང་།", "et"]],
+					[["ཀུན་ཏུ་བཟང་པོས་", "Samantabhadra (instrumental)"], ["བརྒྱན་པའི་", "magnifier (génitif)"], ["གཞུང་", "texte"], ["གྲུབ་", "accomplir"], ["སྟེ།", "et"]],
+					[["ངན་སོང་", "destinées mauvaises"], ["གནས་", "domaines"], ["རྣམས་", "particule de pluralisation"], ["མ་ལུས་", "sans exception"], ["སྟོངས་པར་", "se tarir"], ["ཤོག །", "optatif"]],
+				],
+				traduction: ["Puissent ces souveraines prières d’aspiration conduire au sublime et accomplir le bien de l’infinité des êtres ! Puisse ce texte magnifié par Samantabhadra se réaliser et puissent toutes les destinées mauvaises se tarir, jusqu’à la dernière !"],
+			},
+			{
+				vers: [
+					[["འཕགས་པ་", "noble"], ["བཟང་པོ་", "excellente"], ["སྤྱོད་པའི་", "conduite (génitif)"], ["སྨོན་ལམ་", "aspiration"], ["གྱི་", "particule génitive"], ["རྒྱལ་པོ་", "souverain"], ["རྫོགས་སོ།", "est achevé (particule finale)"]],
+				],
+				traduction: ["Fin des souhaits du noble Samantabhadra, la reine des prières d’aspiration."],
+			},
+			{
+				vers: [
+					[["རྒྱ་གར་གྱི་", "Inde (génitif)"], ["མཁན་པོ་", "khenpo, abbé (érudit)"], ["ཛི་ན་མི་ཏྲ་", "Jinamitra"], ["དང་།", "et"]],
+					[["སུ་རེནྡྲ་བོ་དྷི་", "Surendrabodhi"], ["དང་།", "et"]],
+					[["ཞུ་ཆེན་གྱི་", "grande révision (génitif)"], ["ལོ་ཙཱ་བ་", "lotsawa (traducteur)"], ["བནྡེ་", "bandé (moine)"], ["ཡེ་ཤེས་སྡེ་", "Yeshé Dé"], ["ལ་སོགས་པས་", "et les autres (ergatif)"], ["བསྒྱུར་", "traduit"], ["ཅིང་", "et"], ["ཞུས་", "corrigé, révisé"], ["ཏེ་", "et"], ["གཏན་ལ་ཕབ་པ།", "établi définitivement"]],
+				],
+				traduction: ["Cette prière a été traduite et mise dans sa version définitive par les érudits indiens Dzina Mitra et Surendra Bodhi, ensemble avec le grand correcteur et lotsawa Bende Yeshé Dé, et d’autres."],
+			},
+		];
+
+		const creer = (balise, classe, texte) => {
+			const el = document.createElement(balise);
+			if (classe) el.className = classe;
+			if (texte) el.textContent = texte;
+			return el;
+		};
+
+		const creerVers = (mots, classe) => {
+			const ligne = creer('p', classe);
+			mots.forEach(([mot, sens]) => {
+				if (!sens) return ligne.append(mot);
+				const span = creer('span', 'mot-interactif', mot);
+				const bulle = creer('span', 'fenetre-traduction', sens);
+				bulle.lang = 'fr';
+				span.append(bulle);
+				ligne.append(span);
+			});
+			return ligne;
+		};
+
+		const zone = document.getElementById('texte-tibetain');
+		zone.append(creerVers([['༄༅། །'], ...titre], 'vers vers-titre'));
+		passages.forEach(({ vers, traduction }) => {
+			const bloc = creer('section', 'passage');
+			vers.forEach((mots) => bloc.append(creerVers(mots, 'vers')));
+			traduction.forEach((texte) => {
+				const p = creer('p', 'traduction', texte);
+				p.lang = 'fr';
+				bloc.append(p);
+			});
+			zone.append(bloc);
+		});
+
+		// Garde l'infobulle dans l'écran quand le mot est au bord de la ligne.
+		const recadrer = (mot) => {
+			const bulle = mot.querySelector('.fenetre-traduction');
+			bulle.style.setProperty('--decalage', '0px');
+			const largeur = document.documentElement.clientWidth;
+			const m = mot.getBoundingClientRect();
+			const demi = bulle.offsetWidth / 2;
+			const centre = m.left + m.width / 2;
+			const decalage = Math.max(8 + demi - centre, 0) + Math.min(largeur - 8 - demi - centre, 0);
+			bulle.style.setProperty('--decalage', `${decalage}px`);
+		};
+		zone.addEventListener('pointerover', (e) => {
+			const mot = e.target.closest('.mot-interactif');
+			if (mot) recadrer(mot);
+		});
+
+		// Écran tactile : toucher un mot ouvre son infobulle, toucher ailleurs la ferme.
+		document.addEventListener('click', (e) => {
+			const mot = e.target.closest('.mot-interactif');
+			document.querySelectorAll('.mot-interactif.ouvert').forEach((el) => el !== mot && el.classList.remove('ouvert'));
+			if (mot && matchMedia('(hover: none)').matches) {
+				mot.classList.toggle('ouvert');
+				recadrer(mot);
+			}
+		});
+	</script>
+	<!-- ttb-footer -->
+	<footer class="ttb-footer"><div class="ttb-footer-inner">
+		<a class="ttb-logo" href="https://tibwithtom.com/"><span class="ttb-logo-mark">ཐ</span><span class="ttb-logo-name">Tom tibétain</span></a>
+		<span>Apprendre le tibétain en français, de l'alphabet aux textes. · <a href="https://tibwithtom.com/">tibwithtom.com</a></span>
+	</div></footer>
+	<!-- /ttb-footer -->
+</body>
+</html>
