@@ -187,6 +187,14 @@ html body .mot-interactif .fenetre-traduction::after {
 }
 
 /* ---------- Lecteur : mots, infobulles, strophes ---------- */
+html body #texte-tibetain { margin-bottom: 24px; }
+.credits {
+  max-width: 850px;
+  margin: 0 auto 64px;
+  color: var(--encre-douce);
+  font-size: 15px;
+}
+.credits a { color: var(--turquoise); }
 html body > h1 { margin-bottom: 0; }
 .mode-emploi {
   max-width: 850px;
@@ -261,6 +269,8 @@ html body #texte-tibetain {
 
 @media (max-width: 700px) {
   .mode-emploi { margin: 22px 22px 16px; }
+  html body #texte-tibetain { margin-bottom: 20px; }
+  .credits { margin: 0 22px 44px; }
   html body #texte-tibetain { padding: 24px 18px 30px; }
   .passage .traduction { font-size: 18px; }
 }
